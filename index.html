@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tomáš Zálešák | Marketingový specialista</title>
-    <meta name="description" content="Marketingový stratég pro e-shopy a firmy. Sleduji celý životní cyklus zákazníka a marketing vnímám v kontextu celého byznsu. První konzultace zdarma.">
+    <meta name="description" content="Marketingový stratég pro e-shopy a firmy. Sleduji celý životní cyklus zákazníka a marketing vnímám v kontextu celého byznysu. První konzultace zdarma.">
     <link rel="icon" type="image/png" href="images/TZ%20Logo.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -381,7 +381,6 @@
         .bz-list li.tool { margin-top: 22px; border-top: 2px solid var(--blue); }
         .bz-list li.tool .bz-btn { color: var(--blue); }
         .bz-list li.tool .bz-btn[aria-selected="true"]::before { background: var(--sun); border-color: var(--blue); }
-        .bz-hint { margin-top: 18px; font-size: 1rem; color: var(--muted); }
 
         .bz-panel { background: var(--white); border-radius: 24px; padding: clamp(26px, 4vw, 52px); }
         .bz-chip { display: inline-block; padding: 5px 14px; border-radius: 99px; background: var(--blue-l); color: var(--blue); font-weight: 700; font-size: .98rem; margin-bottom: 18px; }
@@ -536,7 +535,6 @@
             .bz-btn[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
             .bz-list li.tool .bz-btn { border-color: var(--blue); }
             .bz-list li.tool .bz-btn[aria-selected="true"] { background: var(--sun); border-color: var(--sun); color: var(--ink); }
-            .bz-hint { display: none; }
 
             .about-grid { grid-template-columns: 1fr; }
             .about-img { max-width: 300px; }
@@ -663,7 +661,6 @@
                 <div class="bz-wrap">
                     <div>
                         <ul class="bz-list" id="bzTabs" role="tablist" aria-label="Faktory, které ovlivňují výsledek"></ul>
-                        <p class="bz-hint">Většina zadání začíná u posledního bodu. Výsledek se ale rozhoduje i u těch předchozích a jejich váha se liší podle byznysu.</p>
                     </div>
                     <div class="bz-panel" id="bzPanel" role="tabpanel" aria-live="polite"></div>
                 </div>
@@ -927,24 +924,23 @@
             { k: 'Cílovka',
               q: 'Pro koho tu vlastně jste a kdo u vás zůstává?',
               a: 'Nejlevnější zákazník z reklamy často není ten nejhodnotnější. Špatně zvolená cílovka zvedá náklady na akvizici i odliv.',
-              b: 'Míru opakovaných nákupů nebo míru retence podle zdroje zákazníka a segmentu.',
+              b: 'Míru opakovaných nákupů nebo míru retence podle zdroje zákazníka a segmentu.' },
             { k: 'Cenotvorba',
               q: 'Jak nastavit ceny, abyste byli konkurenceschopní a měli dostatečnou marži?',
               a: 'Cena a marže určují, kolik prostoru zbývá na akvizici, slevy i věrnostní odměny.',
-              b: 'Marži po všech nákladech a dobu, za kterou se akvizice zaplatí.',
+              b: 'Marži po všech nákladech a dobu, za kterou se akvizice zaplatí.' },
             { k: 'Akce a slevy',
               q: 'Opravdu se vám slevy vyplácejí?',
               a: 'Opakované slevy mohou vytvořit slevovou spirálu.',
-              b: 'Podíl nákupů ve slevě podle segmentu a chování zákazníků po akci.',
-              c: 'Abychom věděli komu, kdy a s jakou nabídkou komunikovat, a komu ne.' },
+              b: 'Podíl nákupů ve slevě podle segmentu a chování zákazníků po akci.' },
             { k: 'Zákaznická zkušenost',
               q: 'Jaké dojmy si zákazník odnáší v každé fázi své cesty?',
               a: 'Jestli zákazník znovu nakoupí nebo produkt/službu doporučí druhým. Ani ta nejlepší marketingová kampaň nevykoupí špatnou zákaznickou zkušenost.',
-              b: 'Chování na webu, nákupní chování a přímou zpětnou vazbu.',
+              b: 'Chování na webu, nákupní chování a přímou zpětnou vazbu.' },
             { k: 'Komunikace a nástroje', tool: true,
               q: 'Jak efektivně komunikovat a s jakýmí nástroji toho dosáhnout?',
               a: 'Personalizovaná komunikace je předpokladem dlouhodobého vztahu se zákazníkem.',
-              b: 'Odezvu na komunikaci – zda má pozitivní dopad na zákazníkův životní cyklus.',
+              b: 'Odezvu na komunikaci – zda má pozitivní dopad na zákazníkův životní cyklus.' }
         ];
         var bzTabs = document.getElementById('bzTabs');
         var bzPanel = document.getElementById('bzPanel');
@@ -982,7 +978,6 @@
                 '<dl class="bz-r">' +
                 '<div><dt>Proč je to důležité?</dt><dd>' + it.a + '</dd></div>' +
                 '<div><dt>Co sleduji</dt><dd>' + it.b + '</dd></div>' +
-                '<div><dt>Kde se to potkává s komunikací</dt><dd>' + it.c + '</dd></div>' +
                 '</dl>';
         }
         selectBz(0);
