@@ -378,9 +378,6 @@
         .bz-btn:hover { color: var(--ink); }
         .bz-btn[aria-selected="true"] { color: var(--ink); }
         .bz-btn[aria-selected="true"]::before { background: var(--blue); border-color: var(--blue); }
-        .bz-list li.tool { margin-top: 22px; border-top: 2px solid var(--blue); }
-        .bz-list li.tool .bz-btn { color: var(--blue); }
-        .bz-list li.tool .bz-btn[aria-selected="true"]::before { background: var(--sun); border-color: var(--blue); }
 
         .bz-panel { background: var(--white); border-radius: 24px; padding: clamp(26px, 4vw, 52px); }
         .bz-chip { display: inline-block; padding: 5px 14px; border-radius: 99px; background: var(--blue-l); color: var(--blue); font-weight: 700; font-size: .98rem; margin-bottom: 18px; }
@@ -393,8 +390,8 @@
 
         .svc {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
-            gap: clamp(18px, 3.5vw, 52px);
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+            gap: clamp(18px, 5vw, 72px);
             padding: 36px 0;
             border-top: 1px solid var(--line);
         }
@@ -402,18 +399,7 @@
         .svc:last-child { border-bottom: 1px solid var(--line); }
         .svc h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 800; letter-spacing: -0.025em; }
         .svc p { color: var(--muted); }
-        .svc ul { list-style: none; display: grid; gap: 10px; }
-        .svc li { position: relative; padding-left: 22px; font-size: 1.02rem; }
-        .svc li::before { content: ""; position: absolute; left: 0; top: .68em; width: 11px; height: 3px; border-radius: 2px; background: var(--blue); }
 
-        .tools { padding: 44px 0; }
-        .tools-in { display: flex; align-items: center; flex-wrap: wrap; gap: 24px clamp(32px, 6vw, 80px); }
-        .tools-txt { max-width: 22rem; }
-        .tools-txt strong { display: block; font-family: var(--f-head); font-size: 1.3rem; letter-spacing: -0.015em; }
-        .tools-txt span { color: var(--muted); font-size: 1rem; }
-        .tools-logos { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 24px clamp(28px, 4vw, 56px); }
-        .tools-logos img { height: 38px; width: auto; max-width: 150px; object-fit: contain; filter: grayscale(1) opacity(.7); transition: filter .2s; }
-        .tools-logos img:hover { filter: none; }
 
         .faq-list { max-width: 52rem; border-top: 2px solid var(--ink); }
         .faq-item { border-bottom: 1px solid var(--line); }
@@ -495,11 +481,6 @@
             .lc-ctrl { display: none; }
         }
 
-        @media (max-width: 1000px) {
-            .svc { grid-template-columns: 1fr 1fr; }
-            .svc > div:first-child { grid-column: 1 / -1; }
-        }
-
         @media (max-width: 900px) {
             .nav-toggle { display: inline-flex; }
             .nav {
@@ -522,7 +503,7 @@
 
             .bz-wrap { grid-template-columns: 1fr; }
             .bz-list { display: flex; flex-wrap: wrap; gap: 8px; border-top: 0; }
-            .bz-list li, .bz-list li.tool { margin: 0; border: 0; }
+            .bz-list li { margin: 0; border: 0; }
             .bz-btn {
                 border: 1.5px solid var(--line);
                 border-radius: 99px;
@@ -533,8 +514,6 @@
             }
             .bz-btn::before { display: none; }
             .bz-btn[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
-            .bz-list li.tool .bz-btn { border-color: var(--blue); }
-            .bz-list li.tool .bz-btn[aria-selected="true"] { background: var(--sun); border-color: var(--sun); color: var(--ink); }
 
             .about-grid { grid-template-columns: 1fr; }
             .about-img { max-width: 300px; }
@@ -696,20 +675,7 @@
             </div>
         </section>
 
-        <div class="tools bg-chalk" id="nastroje">
-            <div class="wrap tools-in">
-                <p class="tools-txt"><strong>Nástroje, se kterými pracuji</strong><span>Nástroj vybírám až podle strategie, ne naopak.</span></p>
-                <div class="tools-logos">
-                    <img src="images/Bloomreach_logo.png" alt="Bloomreach">
-                    <img src="images/Ecomail.png" alt="Ecomail">
-                    <img src="images/SmartEmailing.png" alt="SmartEmailing">
-                    <img src="images/Klaviyo_logo1.png" alt="Klaviyo">
-                    <img src="images/Leadhub_logo.png" alt="Leadhub">
-                </div>
-            </div>
-        </div>
-
-        <section class="sec" id="faq">
+        <section class="sec bg-chalk" id="faq">
             <div class="wrap">
                 <div class="sec-head"><h2>Časté dotazy</h2></div>
                 <div class="faq-list">
@@ -722,18 +688,18 @@
                         <div class="faq-answer">Záleží na rozsahu: diagnostika a strategie, průběžné partnerství, zavedení nástroje i školení mají jinou náročnost. Na úvodní bezplatné konzultaci zjistím, co potřebujete, a přesnou cenu vám řeknu dřív, než cokoli začneme. Žádné skryté náklady ani překvapení na faktuře.</div>
                     </details>
                     <details class="faq-item">
-                        <summary>Jste specialista na e-mailing?</summary>
-                        <div class="faq-answer">E-mail je důležitý kanál, ale jen jeden z mnoha. Dívám se na celý životní cyklus zákazníka a na rozhodnutí, která výsledky ovlivňují. Nástroje a kampaně pak vybírám a nastavuji podle strategie, ne naopak.</div>
+                        <summary>Zaměřujete se i na získávání zákazníků, nebo jen na jejich udržení?</summary>
+                        <div class="faq-answer">Primárně se zaměřuji na zákazníky, které už máte v databázi: na to, jak je poznat, udržet a přivést k dalšímu nákupu. Zároveň sleduji zákaznickou zkušenost, protože ta ovlivňuje i získávání nových zákazníků. Placenou reklamu ale nedělám. Tu raději předávám zkušenějším kolegům marketérům, které vám můžu doporučit.</div>
                     </details>
                     <details class="faq-item">
-                        <summary>Můžete naši retenci převzít dlouhodobě?</summary>
-                        <div class="faq-answer">Nefunguji jako externí CRM specialista, který spravuje kampaně. Vytvořím strategii, nastavím nástroje a procesy a zaučím váš tým, případně najdu pro vás vhodného člověka. Cílem je, abyste zvládli růst z existujících zákazníků řídit interně. Samozřejmě vám však můžu být k dispozici prostřednictvím pravidelných konzultací.</div>
+                        <summary>Můžete dlouhodobě převzít část marketingu?</summary>
+                        <div class="faq-answer">Nefunguji jako externí správce kampaní ani jako agentura. Vytvořím strategii, vyberu a nastavím nástroje, zaučím váš tým nebo pro vás najdu vhodného člověka, abyste na mně nebyli dlouhodobě závislí. Pak se pravidelně potkáváme nad čísly a výsledky, stanovujeme cíle a priority a řešíme, co dál. Neřídím tedy vaše kampaně na denní bázi, ale dlouhodobě vám pomáhám marketing řídit.</div>
                     </details>
                 </div>
             </div>
         </section>
 
-        <section class="sec bg-chalk" id="o-mne">
+        <section class="sec" id="o-mne">
             <div class="wrap about-grid">
                 <div class="about-img">
                     <img src="images/TZ1.png" alt="Tomáš Zálešák">
@@ -747,7 +713,7 @@
             </div>
         </section>
 
-        <section class="sec">
+        <section class="sec bg-chalk">
             <div class="wrap">
                 <div class="sec-head"><h2>O své know-how se dělím</h2></div>
                 <div class="share-list">
@@ -765,9 +731,6 @@
                     </a>
                     <a class="share-item" href="https://www.podnikatel.cz/clanky/vanocni-zne-skoncily-prave-ted-je-cas-na-poradny-vernostni-program/" target="_blank" rel="noopener">
                         <h3>Jak vytvořit věrnostní program</h3><span>Článek pro Podnikatel.cz</span>
-                    </a>
-                    <a class="share-item" href="https://www.youtube.com/@tomaszalesakcz" target="_blank" rel="noopener">
-                        <h3>YouTube kanál</h3><span>Postřehy ze světa marketingu</span>
                     </a>
                 </div>
             </div>
@@ -915,7 +878,7 @@
               q: 'Jaké dojmy si zákazník odnáší v každé fázi své cesty?',
               a: 'Jestli zákazník znovu nakoupí nebo produkt/službu doporučí druhým. Ani ta nejlepší marketingová kampaň nevykoupí špatnou zákaznickou zkušenost.',
               b: 'Chování na webu, nákupní chování a přímou zpětnou vazbu.' },
-            { k: 'Komunikace a nástroje', tool: true,
+            { k: 'Komunikace a nástroje',
               q: 'Jak efektivně komunikovat a s jakýmí nástroji toho dosáhnout?',
               a: 'Personalizovaná komunikace je předpokladem dlouhodobého vztahu se zákazníkem.',
               b: 'Odezvu na komunikaci – zda má pozitivní dopad na zákazníkův životní cyklus.' }
@@ -925,7 +888,6 @@
         var bzBtns = [];
         BZ.forEach(function (it, i) {
             var li = document.createElement('li');
-            if (it.tool) li.className = 'tool';
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'bz-btn';
