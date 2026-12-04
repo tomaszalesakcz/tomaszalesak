@@ -128,16 +128,7 @@
             letter-spacing: -0.015em;
         }
         .brand img { width: 40px; height: 40px; border-radius: 8px; }
-        .nav { display: flex; align-items: center; gap: 26px; }
-        .nav a.link {
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 1rem;
-            padding: 6px 0;
-            background: linear-gradient(var(--blue), var(--blue)) left bottom / 0 2px no-repeat;
-            transition: background-size .25s;
-        }
-        .nav a.link:hover { background-size: 100% 2px; }
+        .nav { display: flex; align-items: center; }
 
         .article { padding: clamp(36px, 5vw, 64px) 0 clamp(72px, 9vw, 120px); }
         .article-in { max-width: 820px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
@@ -197,9 +188,8 @@
             font-weight: 800;
             letter-spacing: -0.03em;
             line-height: 1.1;
-            margin: clamp(52px, 7vw, 80px) 0 22px;
-            padding-top: 26px;
-            border-top: 2px solid var(--ink);
+            color: var(--blue);
+            margin: clamp(56px, 7vw, 84px) 0 22px;
         }
         .article-content h3 {
             font-size: clamp(1.3rem, 2.2vw, 1.6rem);
@@ -263,8 +253,6 @@
 
         @media (max-width: 760px) {
             .brand span { display: none; }
-            .nav { gap: 18px; }
-            .nav a.link { display: none; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -281,8 +269,6 @@
                 <span>Tomáš Zálešák</span>
             </a>
             <nav class="nav" aria-label="Hlavní navigace">
-                <a class="link" href="https://www.linkedin.com/in/tomas-zalesak" target="_blank" rel="noopener">LinkedIn</a>
-                <a class="link" href="https://www.youtube.com/@tomaszalesakcz" target="_blank" rel="noopener">YouTube</a>
                 <a class="btn btn-sm" href="../index.html#kontakt">Kontakt</a>
             </nav>
         </div>
