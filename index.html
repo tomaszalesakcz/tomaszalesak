@@ -213,19 +213,35 @@
         .hv-cap { position: relative; z-index: 1; margin-top: 16px; font-size: 1rem; color: var(--muted); }
         .hv-cap strong { display: block; color: var(--ink); font-family: var(--f-head); font-size: 1.15rem; font-weight: 700; }
 
-        .clients { background: var(--chalk); padding: 30px 0; }
-        .clients-in { display: flex; align-items: center; flex-wrap: wrap; gap: 20px clamp(28px, 5vw, 64px); }
-        .clients-label { flex: none; font-weight: 600; color: var(--muted); font-size: 1rem; }
-        .clients-logos { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 56px); }
-        .clients-logos img {
-            height: 30px;
+        .clients { background: var(--chalk); padding: clamp(28px, 4vw, 40px) 0; overflow: hidden; }
+        .clients-label { text-align: center; font-weight: 600; color: var(--muted); font-size: 1rem; margin-bottom: 22px; padding: 0 20px; }
+        .clients-marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+        }
+        .clients-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 90s linear infinite;
+        }
+        .clients-marquee:hover .clients-track { animation-play-state: paused; }
+        .clients-group { display: flex; flex: none; align-items: center; }
+        .clients-group img {
+            flex: none;
+            height: 32px;
             width: auto;
-            max-width: 120px;
+            max-width: 130px;
+            margin-right: clamp(36px, 5vw, 64px);
             object-fit: contain;
             filter: grayscale(1) opacity(.65);
             transition: filter .2s;
         }
-        .clients-logos img:hover { filter: none; }
+        .clients-group img:hover { filter: none; }
+        @keyframes marquee {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
 
         .pairs-h, .pair {
             display: grid;
@@ -526,11 +542,18 @@
             .share-item { grid-template-columns: 1fr; gap: 6px; }
             .faq-answer { padding-right: 0; }
             .brand span { display: none; }
+            .clients-track { animation-duration: 70s; }
+            .clients-group img { height: 28px; max-width: 110px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; animation: none !important; }
+            .clients-marquee { -webkit-mask-image: none; mask-image: none; }
+            .clients-track { width: auto; justify-content: center; }
+            .clients-group { flex-wrap: wrap; justify-content: center; padding: 0 20px; }
+            .clients-group img { margin: 0 22px 18px; }
+            .clients-group[aria-hidden="true"], .clients-group .dup { display: none; }
         }
     </style>
 </head>
@@ -558,7 +581,7 @@
             <div class="wrap hero-grid">
                 <div>
                     <h1>Vaše strategie by neměla končit u prvního nákupu</h1>
-                    <p class="hero-lead">Dívám se na celou cestu zákazníka – od prvního kontaktu po opakované nákupy. Marketing vnímám v kontextu celého byznysu.</p>
+                    <p class="hero-lead">Udržte si zákazníka, kterého jste draze získali. Hledám cesty, jak zvýšit tržby ze stávajících zákazníků.</p>
                     <div class="hero-actions">
                         <a href="mailto:jsem@tomaszalesak.cz" class="btn">Domluvit úvodní konzultaci</a>
                         <a href="#zivotni-cyklus" class="btn btn-line">Jak přemýšlím</a>
@@ -575,15 +598,61 @@
         </section>
 
         <div class="clients">
-            <div class="wrap clients-in">
-                <p class="clients-label">Spolupracoval jsem s</p>
-                <div class="clients-logos">
-                    <img src="images/brainmarket.png" alt="Brainmarket">
-                    <img src="images/vosime.png" alt="Vosíme">
-                    <img src="images/datart.jpg" alt="Datart">
-                    <img src="images/vehiclass.png" alt="Vehiclass">
-                    <img src="images/poda.png" alt="Poda">
-                    <img src="images/dualvit.png" alt="Dualvit">
+            <p class="clients-label">Spolupracoval jsem s</p>
+            <div class="clients-marquee">
+                <div class="clients-track">
+                    <div class="clients-group">
+                        <img src="images/brainmarket.png" alt="Brainmarket">
+                        <img src="images/vosime.png" alt="Vosíme">
+                        <img src="images/datart.jpg" alt="Datart">
+                        <img src="images/vehiclass.png" alt="Vehiclass">
+                        <img src="images/poda.png" alt="Poda">
+                        <img src="images/dualvit.png" alt="Dualvit">
+                        <img class="dup" src="images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="images/datart.jpg" alt="Datart" aria-hidden="true">
+                        <img class="dup" src="images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="images/poda.png" alt="Poda" aria-hidden="true">
+                        <img class="dup" src="images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="images/datart.jpg" alt="Datart" aria-hidden="true">
+                        <img class="dup" src="images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="images/poda.png" alt="Poda" aria-hidden="true">
+                        <img class="dup" src="images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="images/datart.jpg" alt="Datart" aria-hidden="true">
+                        <img class="dup" src="images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="images/poda.png" alt="Poda" aria-hidden="true">
+                        <img class="dup" src="images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                    </div>
+                    <div class="clients-group" aria-hidden="true">
+                        <img class="dup" src="images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="images/datart.jpg" alt="Datart" aria-hidden="true">
+                        <img class="dup" src="images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="images/poda.png" alt="Poda" aria-hidden="true">
+                        <img class="dup" src="images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="images/datart.jpg" alt="Datart" aria-hidden="true">
+                        <img class="dup" src="images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="images/poda.png" alt="Poda" aria-hidden="true">
+                        <img class="dup" src="images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="images/datart.jpg" alt="Datart" aria-hidden="true">
+                        <img class="dup" src="images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="images/poda.png" alt="Poda" aria-hidden="true">
+                        <img class="dup" src="images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="images/datart.jpg" alt="Datart" aria-hidden="true">
+                        <img class="dup" src="images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="images/poda.png" alt="Poda" aria-hidden="true">
+                        <img class="dup" src="images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                    </div>
                 </div>
             </div>
         </div>
@@ -685,15 +754,15 @@
                     </details>
                     <details class="faq-item">
                         <summary>Kolik spolupráce stojí?</summary>
-                        <div class="faq-answer">Záleží na rozsahu: diagnostika a strategie, průběžné partnerství, zavedení nástroje i školení mají jinou náročnost. Na úvodní bezplatné konzultaci zjistím, co potřebujete, a přesnou cenu vám řeknu dřív, než cokoli začneme. Žádné skryté náklady ani překvapení na faktuře.</div>
+                        <div class="faq-answer">Záleží na rozsahu: diagnostika a strategie, strategické partnerství, implementace nástroje i školení mají jinou náročnost. Na úvodní bezplatné konzultaci zjistím, co potřebujete, a přesnou cenu vám řeknu dřív, než cokoli začneme. Žádné skryté náklady ani překvapení na faktuře.</div>
                     </details>
                     <details class="faq-item">
                         <summary>Zaměřujete se i na získávání zákazníků, nebo jen na jejich udržení?</summary>
-                        <div class="faq-answer">Primárně se zaměřuji na zákazníky, které už máte v databázi: na to, jak je poznat, udržet a přivést k dalšímu nákupu. Zároveň sleduji zákaznickou zkušenost, protože ta ovlivňuje i získávání nových zákazníků. Placenou reklamu ale nedělám. Tu raději předávám zkušenějším kolegům marketérům, které vám můžu doporučit.</div>
+                        <div class="faq-answer">Primárně se zaměřuji na zákazníky, které už máte v databázi: jak je poznat, udržet a přivést k dalšímu nákupu. Nicméně akvizice a retence jsou spojené nádoby. Stávající zákazníci totiž pomáhají zjistit, jak efektivněji získávat nové, a sami je také přivádějí. Proto se dívám i na místa, kde na vás potenciální zákazník poprvé narazí. Přímo placenou reklamu ale nedělám, tu raději přenechám zkušenějším kolegům marketérům, které vám můžu doporučit.</div>
                     </details>
                     <details class="faq-item">
                         <summary>Můžete dlouhodobě převzít část marketingu?</summary>
-                        <div class="faq-answer">Nefunguji jako externí správce kampaní ani jako agentura. Vytvořím strategii, vyberu a nastavím nástroje, zaučím váš tým nebo pro vás najdu vhodného člověka, abyste na mně nebyli dlouhodobě závislí. Pak se pravidelně potkáváme nad čísly a výsledky, stanovujeme cíle a priority a řešíme, co dál. Neřídím tedy vaše kampaně na denní bázi, ale dlouhodobě vám pomáhám marketing řídit.</div>
+                        <div class="faq-answer">Krátkodobě ano. Vytvořím strategii, vyberu a nastavím nástroje, zaučím váš tým a nastavím procesy, případně pro vás najdu vhodného člověka, abyste na mně nebyli dlouhodobě závislí. Samozřejmě se pak můžeme pravidelně scházet, vyhodnocovat výsledky, stanovovat cíle a priority a plánovat další kroky.</div>
                     </details>
                 </div>
             </div>
