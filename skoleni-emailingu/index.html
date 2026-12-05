@@ -1,1 +1,1102 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Školení e-mail marketingu | Tomáš Zálešák</title>
+    <meta name="description" content="Praktické školení e-mail marketingu pro e-shopy a firmy: segmentace, automatizace, doručitelnost, metriky i využití AI. Online, nebo přímo u vás.">
+    <link rel="icon" type="image/png" href="../images/TZ%20Logo.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>document.documentElement.className += ' js';</script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZS7GT3PJ2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5ZS7GT3PJ2');
+    </script>
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "u0yxi1k27g");
+    </script>
+
+    <style>
+        :root {
+            --blue: #1B35C4;
+            --blue-d: #13279A;
+            --blue-l: #E6EBFC;
+            --chalk: #F1F3F8;
+            --ink: #111936;
+            --muted: #4D5677;
+            --line: #D5DAEA;
+            --sun: #FFC533;
+            --white: #FFFFFF;
+
+            --f-head: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
+            --f-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: var(--f-body);
+            font-size: 1.125rem;
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        button { font: inherit; color: inherit; }
+        section[id] { scroll-margin-top: 72px; }
+
+        :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+        .on-blue :focus-visible { outline-color: var(--sun); }
+
+        .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+
+        h1, h2, h3 { font-family: var(--f-head); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; }
+
+        .sec { padding: clamp(72px, 9vw, 120px) 0; }
+        .bg-chalk { background: var(--chalk); }
+        .on-blue { background: var(--blue); color: var(--white); }
+
+        .sec-head { max-width: 46rem; margin-bottom: clamp(36px, 5vw, 60px); }
+        .sec-head h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; }
+        .sec-head p { margin-top: 18px; color: var(--muted); font-size: 1.2rem; max-width: 40em; }
+        .on-blue .sec-head p { color: #D2DAFA; }
+
+        .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--rd, 0s); }
+        .js .rv.in { opacity: 1; transform: none; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: 2px solid var(--blue);
+            background: var(--blue);
+            color: var(--white);
+            font-family: var(--f-body);
+            font-weight: 600;
+            font-size: 1.05rem;
+            line-height: 1.2;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color .2s, color .2s, border-color .2s;
+        }
+        .btn:hover { background: var(--blue-d); border-color: var(--blue-d); }
+        .btn-line { background: transparent; color: var(--blue); }
+        .btn-line:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+        .btn-sun { background: var(--sun); border-color: var(--sun); color: var(--ink); }
+        .btn-sun:hover { background: #FFD566; border-color: #FFD566; }
+        .btn-sm { padding: 9px 18px; font-size: .95rem; }
+
+        .site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
+        .hdr { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-family: var(--f-head);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.015em;
+        }
+        .brand img { width: 40px; height: 40px; border-radius: 8px; }
+        .nav { display: flex; align-items: center; gap: 30px; }
+        .nav a.link {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 6px 0;
+            background: linear-gradient(var(--blue), var(--blue)) left bottom / 0 2px no-repeat;
+            transition: background-size .25s;
+        }
+        .nav a.link:hover { background-size: 100% 2px; }
+        .nav-toggle {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hero { padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 8vw, 112px); overflow: hidden; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+            gap: clamp(32px, 6vw, 96px);
+            align-items: center;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+            font-weight: 800;
+            letter-spacing: -0.032em;
+            line-height: 1.04;
+            margin-bottom: 26px;
+            max-width: 14em;
+        }
+        .hero-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--muted); max-width: 34em; margin-bottom: 34px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-bottom: 20px; }
+        .hero-note { font-size: .98rem; color: var(--muted); }
+
+        .hv { position: relative; width: 100%; max-width: 420px; margin: 0 0 0 auto; }
+        .hv::before {
+            content: "";
+            position: absolute;
+            width: 80%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--blue);
+            right: -16%;
+            top: -9%;
+        }
+        .hv::after {
+            content: "";
+            position: absolute;
+            width: 21%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--sun);
+            left: -8%;
+            bottom: 17%;
+            z-index: 2;
+        }
+        .hv-photo { position: relative; z-index: 1; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: var(--blue-l); }
+        .hv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+        .hv-cap { position: relative; z-index: 1; margin-top: 16px; font-size: 1rem; color: var(--muted); }
+        .hv-cap strong { display: block; color: var(--ink); font-family: var(--f-head); font-size: 1.15rem; font-weight: 700; }
+
+        .clients { background: var(--chalk); padding: clamp(28px, 4vw, 40px) 0; overflow: hidden; }
+        .clients-label { text-align: center; font-weight: 600; color: var(--muted); font-size: 1rem; margin-bottom: 22px; padding: 0 20px; }
+        .clients-marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+        }
+        .clients-track { display: flex; width: max-content; animation: marquee 80s linear infinite; }
+        .clients-marquee:hover .clients-track { animation-play-state: paused; }
+        .clients-group { display: flex; flex: none; align-items: center; }
+        .clients-group img {
+            flex: none;
+            height: 32px;
+            width: auto;
+            max-width: 130px;
+            margin-right: clamp(44px, 6vw, 80px);
+            object-fit: contain;
+            filter: grayscale(1) opacity(.65);
+            transition: filter .2s;
+        }
+        .clients-group img:hover { filter: none; }
+        @keyframes marquee {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-50%, 0, 0); }
+        }
+
+        .my-grid {
+            display: grid;
+            grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
+            gap: clamp(28px, 5vw, 72px);
+            align-items: start;
+        }
+        .my-tabs { display: grid; gap: 14px; }
+        .my-tab {
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            padding: 20px 22px 22px;
+            border-radius: 22px;
+            border: 1.5px solid rgba(255,255,255,.3);
+            background: transparent;
+            cursor: pointer;
+            transition: background-color .3s, color .3s, border-color .3s;
+        }
+        .my-tab:hover { border-color: rgba(255,255,255,.7); }
+        .my-tab strong { display: block; font-family: var(--f-head); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 6px; }
+        .my-tab span { display: block; font-size: 1rem; line-height: 1.4; color: #D2DAFA; transition: color .3s; }
+        .my-tab[aria-selected="true"] { background: var(--white); color: var(--ink); border-color: var(--white); }
+        .my-tab[aria-selected="true"] span { color: var(--muted); }
+        .my-tab::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 4px;
+            width: 100%;
+            background: var(--sun);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        .my-auto .my-tab[aria-selected="true"]::after { animation: fillbar var(--auto, 7s) linear forwards; }
+        @keyframes fillbar { to { transform: scaleX(1); } }
+
+        .my-text { margin-top: clamp(26px, 4vw, 40px); }
+        .my-text h3 { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 800; letter-spacing: -0.022em; line-height: 1.15; margin-bottom: 16px; }
+        .my-text ul { list-style: none; display: grid; gap: 10px; }
+        .my-text li { position: relative; padding-left: 26px; color: #D2DAFA; }
+        .my-text li::before { content: ""; position: absolute; left: 0; top: .7em; width: 12px; height: 3px; border-radius: 2px; background: var(--sun); }
+        .my-text-in { animation: fadeup .5s ease both; }
+        @keyframes fadeup { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        .my-card {
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 28px;
+            padding: clamp(20px, 3.4vw, 40px);
+        }
+        .my-send {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            margin-bottom: clamp(22px, 3vw, 34px);
+            border-radius: 16px;
+            background: rgba(255,255,255,.12);
+            font-family: var(--f-head);
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+        .my-send i {
+            flex: none;
+            position: relative;
+            width: 34px;
+            height: 24px;
+            border-radius: 5px;
+            background: var(--sun);
+        }
+        .my-send i::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            border-right: 2.5px solid var(--ink);
+            border-bottom: 2.5px solid var(--ink);
+            transform: rotate(45deg) scale(.7);
+            transform-origin: center;
+            top: -2px;
+            height: 14px;
+            width: 14px;
+            left: 10px;
+        }
+        .my-send-txt { animation: fadeup .5s ease both; }
+
+        .dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(8px, 1.7vw, 18px); }
+        .dot {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: rgba(255,255,255,.34);
+            border: 2px solid transparent;
+            transition: background-color .7s, border-color .7s;
+            transition-delay: calc(var(--c) * 28ms);
+        }
+        .dots.seg .dot[data-s="0"] { background: var(--sun); }
+        .dots.seg .dot[data-s="1"] { background: #fff; }
+        .dots.seg .dot[data-s="2"] { background: #A9B8FF; }
+        .dots.seg .dot[data-s="3"] { background: transparent; border-color: #fff; border-style: dashed; }
+        .dot.ping { animation: ping .9s ease-out both; animation-delay: var(--d, 0s); }
+        @keyframes ping {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,.55); }
+            40% { transform: scale(1.38); box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        .my-legend { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: clamp(22px, 3vw, 32px); padding-top: clamp(18px, 2.4vw, 26px); border-top: 1px solid rgba(255,255,255,.2); }
+        .my-legend.one { grid-template-columns: 1fr; }
+        .my-legend li { display: flex; align-items: flex-start; gap: 12px; font-size: 1rem; line-height: 1.35; animation: fadeup .5s ease both; animation-delay: calc(var(--i) * 90ms); }
+        .my-legend b { display: block; font-family: var(--f-head); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; }
+        .my-legend span { color: #D2DAFA; }
+        .sw { flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; border: 2px solid transparent; }
+        .sw.s0 { background: var(--sun); }
+        .sw.s1 { background: #fff; }
+        .sw.s2 { background: #A9B8FF; }
+        .sw.s3 { border-color: #fff; border-style: dashed; }
+        .sw.sa { background: rgba(255,255,255,.4); }
+
+        .pg-wrap {
+            display: grid;
+            grid-template-columns: minmax(250px, .7fr) minmax(0, 1.3fr);
+            gap: clamp(28px, 5vw, 80px);
+            align-items: start;
+        }
+        .pg-list { list-style: none; border-top: 2px solid var(--ink); counter-reset: pg; }
+        .pg-btn {
+            position: relative;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            padding: 15px 36px 15px 46px;
+            font-family: var(--f-head);
+            font-weight: 600;
+            font-size: 1.28rem;
+            letter-spacing: -0.015em;
+            color: var(--muted);
+            cursor: pointer;
+            transition: color .2s, padding-left .25s;
+        }
+        .pg-btn::before {
+            counter-increment: pg;
+            content: counter(pg, decimal-leading-zero);
+            position: absolute;
+            left: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: .85rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+            color: var(--line);
+            transition: color .2s;
+        }
+        .pg-btn::after {
+            content: "";
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            margin-top: -9px;
+            border-radius: 50%;
+            background: var(--line);
+            transform: scale(.5);
+            transition: background-color .2s, transform .25s;
+        }
+        .pg-btn:hover { color: var(--ink); }
+        .pg-btn[aria-selected="true"] { color: var(--ink); padding-left: 52px; }
+        .pg-btn[aria-selected="true"]::before { color: var(--blue); }
+        .pg-btn[aria-selected="true"]::after { background: var(--blue); transform: scale(.75); }
+
+        .pg-panel { background: var(--chalk); border-radius: 24px; padding: clamp(26px, 4vw, 52px); }
+        .pg-chip { display: inline-block; padding: 5px 14px; border-radius: 99px; background: var(--blue-l); color: var(--blue); font-weight: 700; font-size: .98rem; margin-bottom: 18px; }
+        .pg-q { font-family: var(--f-head); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.2rem); letter-spacing: -0.022em; line-height: 1.18; margin-bottom: 22px; }
+        .pg-in { animation: fadeup .45s ease both; }
+        .pg-learn { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); margin-bottom: 26px; }
+        .pg-learn li { position: relative; padding: 15px 0 15px 30px; border-bottom: 1px solid var(--line); }
+        .pg-learn li::before { content: ""; position: absolute; left: 0; top: 1.5em; width: 14px; height: 3px; border-radius: 2px; background: var(--blue); }
+        .pg-note { font-size: .98rem; color: var(--muted); margin: -10px 0 22px; }
+
+        .pg-sum {
+            margin-top: clamp(32px, 4vw, 52px);
+            padding: clamp(20px, 3vw, 30px);
+            border-radius: 24px;
+            border: 2px solid var(--ink);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 18px 28px;
+            align-items: center;
+        }
+        .pg-sum h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+        .pg-sum h3 em { font-style: normal; color: var(--blue); }
+        .pg-chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+        .pg-chips p { color: var(--muted); font-size: 1rem; }
+        .pg-chip-x {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 14px;
+            border: 0;
+            border-radius: 99px;
+            background: var(--blue-l);
+            color: var(--blue);
+            font-weight: 600;
+            font-size: .98rem;
+            cursor: pointer;
+            animation: pop .3s ease both;
+            transition: background-color .2s, color .2s;
+        }
+        .pg-chip-x:hover { background: var(--blue); color: #fff; }
+        .pg-chip-x::after { content: "×"; font-size: 1.2rem; line-height: 1; }
+        @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+
+        .svc {
+            display: grid;
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+            gap: clamp(18px, 5vw, 72px);
+            padding: 36px 0;
+            border-top: 1px solid var(--line);
+        }
+        .svc:first-of-type { border-top: 2px solid var(--ink); }
+        .svc:last-of-type { border-bottom: 1px solid var(--line); }
+        .svc h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 800; letter-spacing: -0.025em; }
+        .svc p { color: var(--muted); max-width: 38em; }
+
+        .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+        .tool {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: clamp(120px, 14vw, 170px);
+            padding: 0 24px;
+            border: 1px solid var(--line);
+            border-radius: 26px;
+            background: var(--white);
+            transition: transform .35s ease, border-color .35s, box-shadow .35s;
+        }
+        .tool img { height: 44px; width: auto; max-width: 72%; object-fit: contain; filter: grayscale(1) opacity(.75); transition: filter .35s, transform .35s; }
+        .tool:hover { transform: translateY(-6px); border-color: var(--blue); box-shadow: 0 18px 36px -22px rgba(27,53,196,.5); }
+        .tool:hover img { filter: none; transform: scale(1.06); }
+        .tools-note { margin-top: 28px; color: var(--muted); max-width: 44rem; }
+
+        .faq-list { max-width: 52rem; border-top: 2px solid var(--ink); }
+        .faq-item { border-bottom: 1px solid var(--line); }
+        .faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            padding: 24px 0;
+            font-family: var(--f-head);
+            font-weight: 700;
+            font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+            letter-spacing: -0.015em;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: "";
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background:
+                linear-gradient(var(--blue), var(--blue)) center / 12px 2px no-repeat,
+                linear-gradient(var(--blue), var(--blue)) center / 2px 12px no-repeat,
+                var(--blue-l);
+            transition: transform .25s;
+        }
+        .faq-item[open] summary::after { transform: rotate(45deg); }
+        .faq-answer { padding: 0 54px 26px 0; color: var(--muted); max-width: 42em; }
+
+        .about-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+        .about-img { max-width: 380px; border-radius: 28px; overflow: hidden; background: var(--blue-l); }
+        .about-img img { width: 100%; height: auto; }
+        .about-txt h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 24px; }
+        .about-txt p { color: var(--muted); font-size: 1.15rem; max-width: 36em; margin-bottom: 18px; }
+        .about-txt .btn { margin-top: 14px; }
+
+        .cta { padding: clamp(80px, 10vw, 140px) 0; }
+        .cta-in { max-width: 52rem; }
+        .cta h2 { font-size: clamp(2.4rem, 5.6vw, 4.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 22px; }
+        .cta p { font-size: 1.25rem; color: #D2DAFA; max-width: 34em; margin-bottom: 34px; }
+        .cta .btn { font-size: 1.15rem; padding: 17px 34px; }
+        .cta small { display: block; margin-top: 22px; font-size: 1rem; color: #C3CDF6; }
+
+        footer { background: var(--ink); color: #C9CFE6; padding: 36px 0; font-size: 1rem; }
+        .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 30px; }
+        .foot a { color: #fff; text-decoration: none; font-weight: 600; }
+        .foot a:hover { text-decoration: underline; }
+        .foot nav { display: flex; gap: 22px; }
+
+        @media (max-width: 1000px) {
+            .my-grid { grid-template-columns: 1fr; }
+            .my-tabs { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 900px) {
+            .nav-toggle { display: inline-flex; }
+            .nav {
+                display: none;
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 72px;
+                background: var(--white);
+                border-bottom: 1px solid var(--line);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                padding: 20px clamp(20px, 4vw, 48px) 28px;
+            }
+            .nav.open { display: flex; }
+
+            .hero-grid { grid-template-columns: 1fr; }
+            .hv { margin: 24px auto 0; max-width: 340px; }
+
+            .pg-wrap { grid-template-columns: 1fr; }
+            .pg-list { display: flex; flex-wrap: wrap; gap: 8px; border-top: 0; }
+            .pg-list li { margin: 0; border: 0; }
+            .pg-btn {
+                border: 1.5px solid var(--line);
+                border-radius: 99px;
+                padding: 9px 18px;
+                font-size: 1.02rem;
+                background: var(--white);
+                width: auto;
+            }
+            .pg-btn::before, .pg-btn::after { display: none; }
+            .pg-btn[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; padding-left: 18px; }
+
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img { max-width: 300px; }
+        }
+
+        @media (max-width: 760px) {
+            .brand span { display: none; }
+            .my-tabs { grid-template-columns: 1fr; }
+            .my-legend { grid-template-columns: 1fr; }
+            .svc { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .tool { height: 110px; }
+            .faq-answer { padding-right: 0; }
+            .pg-sum { grid-template-columns: 1fr; }
+            .clients-track { animation-duration: 60s; }
+            .clients-group img { height: 28px; max-width: 110px; margin-right: 40px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+            .js .rv { opacity: 1; transform: none; }
+            .clients-marquee { -webkit-mask-image: none; mask-image: none; }
+            .clients-track { width: auto; justify-content: center; }
+            .clients-group { flex-wrap: wrap; justify-content: center; padding: 0 20px; }
+            .clients-group img { margin: 0 22px 18px; }
+            .clients-group[aria-hidden="true"], .clients-group .dup { display: none; }
+            .my-tab::after { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap hdr">
+            <a href="https://tomaszalesak.cz/skoleni-emailingu/" class="brand">
+                <img src="../images/TZ%20Logo.png" alt="TZ">
+                <span>Tomáš Zálešák</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+            <nav class="nav" id="nav" aria-label="Hlavní navigace">
+                <a class="link" href="#potencial">Potenciál e-mailingu</a>
+                <a class="link" href="#naplin">Náplň školení</a>
+                <a class="link" href="#nastroje">Nástroje</a>
+                <a class="link" href="#faq">FAQ</a>
+                <a class="btn btn-sm" href="#kontakt">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <h1>Školení e-mailingu věcně a pragmaticky</h1>
+                    <p class="hero-lead">Praktické školení pro e-shopy a firmy. Naučím vás pracovat s daty, segmentací a automatizacemi, ne jen klikat newslettery. Ukážu vám také, jak do e-mailingu zapojit AI.</p>
+                    <div class="hero-actions">
+                        <a href="mailto:jsem@tomaszalesak.cz?subject=Školení e-mail marketingu" class="btn">Domluvit školení</a>
+                        <a href="#naplin" class="btn btn-line">Co se naučíte</a>
+                    </div>
+                    <p class="hero-note">Od 19&nbsp;900&nbsp;Kč podle rozsahu. Online, nebo přímo u vás ve firmě.</p>
+                </div>
+                <div class="hv">
+                    <div class="hv-photo">
+                        <img src="../images/Tomas-Zalesak.png" alt="Tomáš Zálešák">
+                    </div>
+                    <p class="hv-cap"><strong>Tomáš Zálešák</strong>Marketingový specialista</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="clients">
+            <p class="clients-label">Spolupracoval jsem s</p>
+            <div class="clients-marquee">
+                <div class="clients-track">
+                    <div class="clients-group">
+                        <img src="../images/brainmarket.png" alt="Brainmarket">
+                        <img src="../images/vosime.png" alt="Vosíme">
+                        <img src="../images/vehiclass.png" alt="Vehiclass">
+                        <img src="../images/dualvit.png" alt="Dualvit">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                    </div>
+                    <div class="clients-group" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                        <img class="dup" src="../images/brainmarket.png" alt="Brainmarket" aria-hidden="true">
+                        <img class="dup" src="../images/vosime.png" alt="Vosíme" aria-hidden="true">
+                        <img class="dup" src="../images/vehiclass.png" alt="Vehiclass" aria-hidden="true">
+                        <img class="dup" src="../images/dualvit.png" alt="Dualvit" aria-hidden="true">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="sec on-blue" id="potencial">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <h2>E-mailing ≠ klikání newsletterů</h2>
+                    <p>Pro řadu firem a e-shopů e-mailing znamená poslat pěkný newsletter. Jeho potenciál tak ani zdaleka nevyužívá. Mezi nahodilým a strategickým přístupem je ale veliký rozdíl.</p>
+                </div>
+
+                <div class="my-grid my-auto" id="myBoard">
+                    <div class="rv">
+                        <div class="my-tabs" role="tablist" aria-label="Dva přístupy k e-mailingu">
+                            <button class="my-tab" role="tab" id="myt0" type="button" aria-selected="true" data-m="all">
+                                <strong>Nahodilý e-mailing</strong>
+                                <span>Bez jasného směru a cíle</span>
+                            </button>
+                            <button class="my-tab" role="tab" id="myt1" type="button" aria-selected="false" data-m="seg" tabindex="-1">
+                                <strong>Strategický e-mailing</strong>
+                                <span>Konkrétní cíl a směr</span>
+                            </button>
+                        </div>
+                        <div class="my-text" id="myText" aria-live="polite"></div>
+                    </div>
+
+                    <div class="my-card rv" style="--rd:.12s">
+                        <div class="my-send"><i aria-hidden="true"></i><div class="my-send-txt" id="mySend"></div></div>
+                        <div class="dots" id="myDots" role="img" aria-label="Znázornění databáze zákazníků"></div>
+                        <ul class="my-legend" id="myLegend"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="naplin">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <h2>Co může být náplní školení</h2>
+                    <p>Projděte si témata, ze kterých lze školení poskládat. Přesnou podobu přizpůsobím vašemu týmu a nástrojům.</p>
+                </div>
+
+                <div class="pg-wrap rv">
+                    <div>
+                        <ul class="pg-list" id="pgTabs" role="tablist" aria-label="Témata školení"></ul>
+                    </div>
+                    <div class="pg-panel" id="pgPanel" role="tabpanel" aria-live="polite"></div>
+                </div>
+
+                <div class="pg-sum rv">
+                    <div>
+                        <h3>Chcete školení přizpůsobit svému týmu?</h3>
+                        <p class="pg-note" style="margin:0">Napište mi, co řešíte, a navrhnu program na míru.</p>
+                    </div>
+                    <a class="btn" href="mailto:jsem@tomaszalesak.cz?subject=%C5%A0kolen%C3%AD%20e-mail%20marketingu">Poptat školení</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec bg-chalk" id="format">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <h2>Jak školení probíhá</h2>
+                </div>
+
+                <article class="svc rv">
+                    <div><h3>Pro koho je určené</h3></div>
+                    <p>Pro marketéry a manažery, kteří chtějí z e-mailingu dostat víc.</p>
+                </article>
+
+                <article class="svc rv">
+                    <div><h3>Formát</h3></div>
+                    <p>Online, nebo přímo u vás ve firmě. Školení stavím na vašich nástrojích, datech a zkušenostech týmu, ne na obecné šabloně.</p>
+                </article>
+
+                <article class="svc rv">
+                    <div><h3>Co si odnesete</h3></div>
+                    <p>Konkrétní kroky, které můžete ihned přetavit do praxe. A hlavně pochopení, proč a komu e-maily posíláte, aby se vám nástroj vyplatil.</p>
+                </article>
+
+                <article class="svc rv">
+                    <div><h3>Cena</h3></div>
+                    <p>Školení začíná od 19&nbsp;900&nbsp;Kč. Konečná cena závisí na domluveném rozsahu, tématech a velikosti týmu a řeknu ji před zahájením spolupráce.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sec" id="nastroje">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <h2>Které nástroje dobře znám</h2>
+                </div>
+                <div class="tools-grid">
+                    <div class="tool rv"><img src="../images/Ecomail.png" alt="Ecomail"></div>
+                    <div class="tool rv" style="--rd:.1s"><img src="../images/SmartEmailing.png" alt="SmartEmailing"></div>
+                    <div class="tool rv" style="--rd:.2s"><img src="../images/Leadhub_logo.png" alt="Leadhub"></div>
+                </div>
+                <p class="tools-note rv">Používáte jiný nástroj? Principy e-mailingu jsou napříč nástroji stejné, školení přizpůsobím tomu, s čím pracujete.</p>
+            </div>
+        </section>
+
+        <section class="sec bg-chalk" id="faq">
+            <div class="wrap">
+                <div class="sec-head rv"><h2>Časté dotazy</h2></div>
+                <div class="faq-list rv">
+                    <details class="faq-item">
+                        <summary>Je školení vhodné i pro úplné začátečníky?</summary>
+                        <div class="faq-answer">Ano. Obsah přizpůsobím úrovni vašeho týmu, od základů po pokročilejší témata. Cílem není nabiflovat se teorii, ale pochopit, co má e-mailing ve firmě dělat.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Musím používat konkrétní nástroj?</summary>
+                        <div class="faq-answer">Ne, principy e-mailingu platí napříč nástroji. Školení přizpůsobím tomu, co používáte.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Probíhá školení online, nebo u nás ve firmě?</summary>
+                        <div class="faq-answer">Obojí je možné. Online se hodí pro menší týmy a kratší bloky, osobní školení u vás ve firmě pro workshopy, na kterých se potkává marketing, obchod i vedení.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Kolik školení stojí?</summary>
+                        <div class="faq-answer">Školení začíná od 19&nbsp;900&nbsp;Kč. Konečná cena záleží na domluveném rozsahu a vybraných tématech. Na úvodním hovoru zjistím, co potřebujete, a přesnou cenu vám řeknu dřív, než cokoli začneme. Žádné skryté náklady ani překvapení na faktuře.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="o-mne">
+            <div class="wrap about-grid">
+                <div class="about-img rv">
+                    <img src="../images/TZ1.png" alt="Tomáš Zálešák">
+                </div>
+                <div class="about-txt rv" style="--rd:.1s">
+                    <h2>Kdo vás bude školit?</h2>
+                    <p>Marketingu se věnuji od roku 2019. E-mailing jsem dělal pro malé i velké hráče s různým sortimentem, takže vím, co je opravdu podstatné. E-mailing beru jako jednu z částí celé zákaznické cesty, proto vás nenaučím jen obsluhovat nástroj, ale hlavně rozumět tomu, proč a pro koho e-maily posíláte.</p>
+                    <p>Nejsem agentura, takže vám neprodám nic, co nepotřebujete. Pokud vycítím, že pro vás nejsem ten pravý, řeknu vám to.</p>
+                    <a href="mailto:jsem@tomaszalesak.cz" class="btn">Napište mi</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta on-blue" id="kontakt">
+            <div class="wrap cta-in rv">
+                <h2>Chcete z e-mailingu dostat víc?</h2>
+                <p>Napište mi, jak jste na tom s e-mailingem, a navrhnu školení na míru.</p>
+                <a href="mailto:jsem@tomaszalesak.cz?subject=Školení e-mail marketingu" class="btn btn-sun">jsem@tomaszalesak.cz</a>
+                <small>Odpovídám nejpozději do 2. pracovního dne</small>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap foot">
+            <p>&copy; 2026 Tomáš Zálešák. IČO: 08372284</p>
+            <nav aria-label="Sociální sítě">
+                <a href="https://www.linkedin.com/in/tomas-zalesak" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.youtube.com/@tomaszalesakcz" target="_blank" rel="noopener">YouTube</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        'use strict';
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        var toggle = document.getElementById('navToggle');
+        var nav = document.getElementById('nav');
+        toggle.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        nav.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+                nav.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        var rv = document.querySelectorAll('.rv');
+        if (reduce || !('IntersectionObserver' in window)) {
+            rv.forEach(function (el) { el.classList.add('in'); });
+        } else {
+            var rio = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+                });
+            }, { threshold: 0.12 });
+            rv.forEach(function (el) { rio.observe(el); });
+        }
+
+        var COLS = 10, ROWS = 5;
+        var MODES = {
+            all: {
+                send: 'Předmět: Novinky z našeho e-shopu',
+                title: 'Takhle e-mailing bohužel často vypadá:',
+                points: [
+                    'Žádné nebo jen nejzákladnější automatizace',
+                    'Je oddělený od všech kanálů',
+                    'Sleduje se jen open rate a konverze, ale ne širší souvislosti',
+                    'Nereaguje na chování zákazníka',
+                    'Personalizace znamená maximálně oslovení jménem'
+                ],
+                legend: [{ c: 'sa', t: 'Všichni dostanou stejný e-mail', d: 'A tím všechno končí.' }]
+            },
+            seg: {
+                send: 'Zpráva s jasným cílem, publikem a načasováním',
+                title: 'Takhle může e-mailing fungovat:',
+                points: [
+                    'Pokročilé automatizace',
+                    'Je propojený s ostatními kanály',
+                    'Sleduje se jeho role v celé zákaznické cestě',
+                    'Reaguje na chování zákazníka',
+                    'Využívá segmentaci i personalizaci'
+                ],
+                legend: [
+                    { c: 's0', t: 'Noví zákazníci' },
+                    { c: 's1', t: 'VIP' },
+                    { c: 's2', t: 'Mrtvé duše' },
+                    { c: 's3', t: 'Potřebují pozornost' }
+                ]
+            }
+        };
+
+        var dotsEl = document.getElementById('myDots');
+        var dots = [];
+        for (var i = 0; i < COLS * ROWS; i++) {
+            var d = document.createElement('span');
+            var s = (i * i * 5 + i * 3 + 7) % 17;
+            var seg = s < 7 ? 0 : s < 11 ? 1 : s < 14 ? 2 : 3;
+            d.className = 'dot';
+            d.setAttribute('data-s', seg);
+            d.style.setProperty('--c', i % COLS);
+            dotsEl.appendChild(d);
+            dots.push({ el: d, col: i % COLS, seg: seg });
+        }
+
+        var board = document.getElementById('myBoard');
+        var tabs = board.querySelectorAll('.my-tab');
+        var elText = document.getElementById('myText');
+        var elSend = document.getElementById('mySend');
+        var elLegend = document.getElementById('myLegend');
+        var mode = 'all', autoTimer = null, userTouched = false, visible = false;
+        var AUTO = 7000;
+
+        function wave(m) {
+            dots.forEach(function (o) {
+                o.el.classList.remove('ping');
+                var delay = m === 'seg' ? (o.seg * 0.8 + o.col * 0.035) : (o.col * 0.07);
+                o.el.style.setProperty('--d', delay.toFixed(2) + 's');
+            });
+            void dotsEl.offsetWidth;
+            dots.forEach(function (o) { o.el.classList.add('ping'); });
+        }
+
+        function render(m, animate) {
+            mode = m;
+            var cfg = MODES[m];
+            tabs.forEach(function (t) {
+                var on = t.getAttribute('data-m') === m;
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+            });
+            dotsEl.classList.toggle('seg', m === 'seg');
+            elSend.className = 'my-send-txt';
+            elSend.textContent = cfg.send;
+            void elSend.offsetWidth;
+            elText.innerHTML = '<div class="my-text-in"><h3>' + cfg.title + '</h3><ul>' +
+                cfg.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></div>';
+            elLegend.className = 'my-legend' + (cfg.legend.length === 1 ? ' one' : '');
+            elLegend.innerHTML = cfg.legend.map(function (l, k) {
+                return '<li style="--i:' + k + '"><span class="sw ' + l.c + '"></span><div><b>' + l.t + '</b>' + (l.d ? '<span>' + l.d + '</span>' : '') + '</div></li>';
+            }).join('');
+            if (animate && !reduce) wave(m);
+            if (!reduce && board.classList.contains('my-auto')) {
+                tabs.forEach(function (t) { t.style.animation = 'none'; });
+                void board.offsetWidth;
+                tabs.forEach(function (t) { t.style.animation = ''; });
+            }
+        }
+
+        function stopAuto() {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
+        function startAuto() {
+            if (reduce || userTouched || autoTimer) return;
+            board.style.setProperty('--auto', (AUTO / 1000) + 's');
+            autoTimer = setInterval(function () {
+                render(mode === 'all' ? 'seg' : 'all', true);
+            }, AUTO);
+        }
+
+        tabs.forEach(function (t, idx) {
+            t.addEventListener('click', function () {
+                userTouched = true;
+                stopAuto();
+                board.classList.remove('my-auto');
+                render(t.getAttribute('data-m'), true);
+            });
+            t.addEventListener('keydown', function (e) {
+                var n = null;
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (idx + 1) % tabs.length;
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (idx - 1 + tabs.length) % tabs.length;
+                if (n !== null) { e.preventDefault(); tabs[n].click(); tabs[n].focus(); }
+            });
+        });
+
+        render('all', false);
+
+        if (reduce) {
+            board.classList.remove('my-auto');
+        } else if ('IntersectionObserver' in window) {
+            var first = true;
+            var mio = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    visible = e.isIntersecting;
+                    if (visible) {
+                        if (first) { first = false; wave('all'); }
+                        startAuto();
+                    } else {
+                        stopAuto();
+                    }
+                });
+            }, { threshold: 0.35 });
+            mio.observe(board);
+        }
+
+        var TOPICS = [
+            { t: 'Strategie',
+              q: 'Proč a pro koho vlastně e-mailujete?',
+              i: ['Návaznost e-mailingu na cíle byznysu a zákaznickou cestu',
+                  'Priority: co spustit nejdřív a co může počkat',
+                  'Plán, který váš tým dlouhodobě zvládne'] },
+            { t: 'Doručitelnost',
+              q: 'Dostanou se vaše e-maily vůbec k lidem?',
+              i: ['Reputace odesílatele a ověření domény',
+                  'Péče o databázi a prevence spamu',
+                  'Rozpoznání a řešení poklesu doručitelnosti'] },
+            { t: 'Legislativa (GDPR)',
+              q: 'Co smíte a co už ne?',
+              i: ['Souhlasy, oprávněný zájem a obchodní sdělení v praxi',
+                  'Odhlášky a práva zákazníků',
+                  'Praktické zásady pro e-shopy'],
+              n: 'Jde o praktický přehled, nikoli o právní poradenství.' },
+            { t: 'Segmentace a personalizace',
+              q: 'Jak poslat správnou zprávu správnému člověku?',
+              i: ['Rozdělení databáze podle chování a hodnoty zákazníků',
+                  'Využití dat pro relevantní obsah a nabídky',
+                  'Hranice mezi užitečnou personalizací a pouhým dojmem'] },
+            { t: 'Kampaně',
+              q: 'Jak připravit newsletter, který má smysl?',
+              i: ['Plánování kampaní podle cíle, ne podle kalendáře',
+                  'Předměty, texty a výzvy k akci',
+                  'Vhodná frekvence a načasování'] },
+            { t: 'Automatizace',
+              q: 'Co má e-mailing dělat za vás?',
+              i: ['Základní scénáře: uvítání, opuštěný košík, ponákupní péče',
+                  'Komunikace navázaná na chování zákazníků',
+                  'Hlídání, aby se zprávy navzájem nepřekrývaly'] },
+            { t: 'A/B testování',
+              q: 'Jak zjistit, co opravdu funguje?',
+              i: ['Jak správně testovat',
+                  'Vyhodnocení výsledků',
+                  'Systematická optimalizace'] },
+            { t: 'Reporting',
+              q: 'Jak e-mailing měřit a vyhodnocovat?',
+              i: ['Metriky a jejich (ne)spolehlivost',
+                  'Podněty pro optimalizaci',
+                  'Prioritizace metrik'] },
+            { t: 'AI a MCP',
+              q: 'Jak využít AI v e-mailingu?',
+              i: ['Propojení AI s daty z e-mailingu přes MCP',
+                  'Analytika: rychlejší odpovědi',
+                  'Optimalizace: podněty pro předměty, texty a automatizace',
+                  'Hranice AI: co ověřovat a nenechávat bez kontroly'] },
+            { t: 'Propojení s dalšími kanály',
+              q: 'Jak se e-mail potkává se zbytkem marketingu?',
+              i: ['Propojení e-mailinguu s dalšími kanály',
+                  'Sdílená data napříč kanály',
+                  'Jednotné sdělení v celé zákaznické cestě'] }
+        ];
+
+        var pgTabs = document.getElementById('pgTabs');
+        var pgPanel = document.getElementById('pgPanel');
+        var pgBtns = [];
+
+        TOPICS.forEach(function (it, i) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pg-btn';
+            b.setAttribute('role', 'tab');
+            b.id = 'pgt' + i;
+            b.textContent = it.t;
+            b.addEventListener('click', function () { selectTopic(i); });
+            b.addEventListener('keydown', function (e) {
+                var n = null;
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % TOPICS.length;
+                if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + TOPICS.length) % TOPICS.length;
+                if (n !== null) { e.preventDefault(); selectTopic(n); pgBtns[n].focus(); }
+            });
+            li.appendChild(b);
+            pgTabs.appendChild(li);
+            pgBtns.push(b);
+        });
+
+        function selectTopic(i) {
+            var it = TOPICS[i];
+            pgBtns.forEach(function (b, j) {
+                b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+                b.tabIndex = j === i ? 0 : -1;
+            });
+            pgPanel.setAttribute('aria-labelledby', 'pgt' + i);
+            pgPanel.innerHTML =
+                '<div class="pg-in">' +
+                '<p class="pg-q">' + it.q + '</p>' +
+                '<ul class="pg-learn">' + it.i.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+                (it.n ? '<p class="pg-note">' + it.n + '</p>' : '') +
+                '</div>';
+        }
+
+        selectTopic(0);
+    })();
+    </script>
+</body>
+</html>
