@@ -483,7 +483,82 @@
         .foot a:hover { text-decoration: underline; }
         .foot nav { display: flex; gap: 22px; }
 
+
+        .lc-top {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+            gap: clamp(28px, 5vw, 72px);
+            align-items: center;
+            margin-bottom: clamp(36px, 5vw, 60px);
+        }
+        .lc-top .sec-head { margin-bottom: clamp(24px, 3vw, 36px); }
+        .orbit {
+            position: relative;
+            container-type: inline-size;
+            width: 100%;
+            max-width: 540px;
+            aspect-ratio: 1;
+            margin: 0 0 0 auto;
+            --r: 35cqw;
+        }
+        .orb-core {
+            position: absolute;
+            z-index: 2;
+            left: 50%;
+            top: 50%;
+            width: 25cqw;
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            display: grid;
+            place-items: center;
+            text-align: center;
+            border-radius: 50%;
+            background: var(--sun);
+            color: var(--ink);
+            font-family: var(--f-head);
+            font-weight: 800;
+            font-size: clamp(.85rem, 3.9cqw, 1.3rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            box-shadow: 0 0 0 1.6cqw rgba(255,197,51,.18), 0 0 0 3.2cqw rgba(255,197,51,.08);
+        }
+        .orb-ring { position: absolute; z-index: 1; inset: 0; animation: orbspin 90s linear infinite; }
+        .orb-ring::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: calc(var(--r) * 2);
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1.5px dashed rgba(255,255,255,.28);
+        }
+        @keyframes orbspin { to { transform: rotate(360deg); } }
+        .orb-slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)); }
+        .orb-spoke { position: absolute; left: 0; top: 0; width: var(--r); height: 1px; background: rgba(255,255,255,.14); transition: background-color .3s; }
+        .orb-pos { position: absolute; left: var(--r); top: 0; width: 0; height: 0; transform: rotate(calc(var(--a) * -1)); }
+        .orb-spin { width: 0; height: 0; animation: orbspin 90s linear infinite reverse; }
+        .orb-pill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            padding: .45em .85em;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255,255,255,.4);
+            background: var(--blue);
+            color: #fff;
+            font-family: var(--f-head);
+            font-weight: 600;
+            font-size: clamp(.66rem, 2.6cqw, .86rem);
+            letter-spacing: -0.01em;
+        }
+
         @media (max-width: 1080px) {
+            .lc-top { grid-template-columns: 1fr; }
+            .orbit { margin: 0 auto; max-width: 440px; }
             .lc-list { grid-template-columns: 1fr; }
             .lc-item { padding: 0 0 38px 52px; }
             .lc-item:last-child { padding-bottom: 0; }
@@ -554,6 +629,7 @@
             .clients-group { flex-wrap: wrap; justify-content: center; padding: 0 20px; }
             .clients-group img { margin: 0 22px 18px; }
             .clients-group[aria-hidden="true"], .clients-group .dup { display: none; }
+            .orb-ring, .orb-ring::before, .orb-spin { animation: none !important; }
         }
     </style>
 </head>
@@ -683,9 +759,17 @@
 
         <section class="sec on-blue" id="zivotni-cyklus">
             <div class="wrap">
-                <div class="sec-head">
-                    <h2>Marketing není jen o získávání nových zákazníků</h2>
-                    <p>Získáním zákazníka to nekončí. Naopak. Proto se dívám na všechny fáze zákaznické cesty a zjišťuji, co rozhoduje o tom, jestli se vrátí.</p>
+                <div class="lc-top">
+                    <div class="lc-top-l">
+                        <div class="sec-head">
+                            <h2>Marketing není jen o získávání nových zákazníků</h2>
+                            <p>Získáním zákazníka to nekončí. Naopak. Proto se dívám na všechny fáze zákaznické cesty a zjišťuji, co rozhoduje o tom, jestli se vrátí.</p>
+                        </div>
+                    </div>
+                    <div class="orbit" id="orbit" role="img" aria-label="Lifecycle marketing propojuje analytiku, chování na webu, segmentaci, personalizaci, e-mailing, věrnostní program a zákaznickou zkušenost">
+                        <div class="orb-core"><span>Lifecycle<br>marketing</span></div>
+                        <div class="orb-ring" id="orbRing"></div>
+                    </div>
                 </div>
 
                 <div class="lc" id="lcBoard">
@@ -928,6 +1012,18 @@
         }
 
         document.getElementById('lcReplay').addEventListener('click', play);
+
+        var ORB = ['Analytika', 'Chování na webu', 'Segmentace', 'Personalizace', 'E-mailing', 'Věrnostní program', 'CX'];
+        var orbRing = document.getElementById('orbRing');
+        ORB.forEach(function (name, i) {
+            var a = -90 + i * (360 / ORB.length);
+            var slot = document.createElement('div');
+            slot.className = 'orb-slot';
+            slot.style.setProperty('--a', a + 'deg');
+            slot.innerHTML = '<div class="orb-spoke"></div><div class="orb-pos"><div class="orb-spin"><span class="orb-pill"></span></div></div>';
+            slot.querySelector('.orb-pill').textContent = name;
+            orbRing.appendChild(slot);
+        });
 
         var BZ = [
             { k: 'Cílovka',
